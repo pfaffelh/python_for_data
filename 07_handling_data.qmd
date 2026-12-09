@@ -267,6 +267,29 @@ for row in df.itertuples():
     print(f"{row.name}: score={row.score}, bonus={row.bonus}")
 ```
 
+You can also iterate over the rows and columns of a DataFrame using regular nested `for` loops, in a way similar to the loops we have used so far. This can be done using:
+
+- `df.index`: iterate over row indices.
+- `df.columns`: iterate over column names.
+- `df.loc[i, j]`: access the element at row `i` and column `j`.
+
+For example, to loop over rows first and then columns:
+
+```{python}
+for i in df.index:
+    for j in df.columns:
+        print(df.loc[i, j])
+```
+
+To loop over columns first and then rows:
+
+```{python}
+for j in df.columns:
+    for i in df.index:
+        print(df.loc[i, j])
+```
+
+
 Prefer `itertuples` over `iterrows` when performance matters, since it avoids creating a `Series` for each row. However, for most tasks, vectorized operations (e.g., `df["score"] + df["bonus"]`) or `apply` are faster than explicit loops and should be preferred whenever possible.
 
 ## Value counts and unique values (`value_counts`, `unique`) {#sec-value-counts}
